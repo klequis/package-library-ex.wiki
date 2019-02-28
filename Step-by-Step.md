@@ -1,23 +1,87 @@
 # Overview
-1. one
-1. two
+This is an example of creating a library and packageing it with [npm](https://www.npmjs.com/). The example is [scoped](https://docs.npmjs.com/misc/scope) and [public](https://docs.npmjs.com/about-public-packages). Since it is publich you can use a free npm account.
+
+## Technology
+1. Rollup
+1. Babel 7
+1. Mocha
+1. Chai
+
+> Note: While the example is complete it doest not provide much detail & explanation. Instead, relevent topics are linked so you can dive in and understand what is going on.
+
+# Prerequisites
+- **NodeJs** - I'm using v10.15.1
+- **npm account** - free or paid
+- Basic knowledge of JavaScript & npm
 
 # Directory Structure
-- dist - build files that will be distributed
-- src - source files that are compiled to dist
-  - .babelrc - babel config for the library
-  - main.js - math functions
-- .gitignore - files git should ignore
-- .npmignore - files that should not go into /dist
-- package.json
-- rollup.config.js
+Create this directory structure except for the package.json file which will be generated below.
+```
+|- dist // build files that will be distributed
+|- src - source files that are compiled to dist
+|--| .babelrc - babel config for the library
+|-- |main.js - math functions
+|- .gitignore - files git should ignore
+|- .npmignore - files that should not go into /dist
+|- package.json
+|- rollup.config.js
+```
+
+# Create `package.json`
+```js
+npm init -y
+```
+
+**package.json**
+`package.json` describes your project. You can read more about it [here](https://docs.npmjs.com/files/package.json).
+
+Below we are using the minimum configuration for our purpose. There are additional fields that 'should' be included as part of good package authoring which we will add later.
+
+```json
+{
+  "name": "@klequis/rollup-math-ex",
+  "version": "0.0.8",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "rollup -c"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.3.4",
+    "@babel/preset-env": "^7.3.4",
+    "rollup-plugin-babel": "^4.3.2",
+    "rollup-plugin-node-resolve": "^4.0.1"
+  },
+}
+
+```
+
+You can find details of the properties used [here](https://docs.npmjs.com/files/package.json). Let's go through them in brief
+
+## name
+- The @ sign indicates this is a [scoped](https://docs.npmjs.com/misc/scope) package
+- klequis is the name of my npm account
+- rollup-math-ex is the name of the package within the @klequis scope
+## version
+- [Semantic versioning](https://docs.npmjs.com/about-semantic-versioning) is used
+## main
+- Indicates where Rollup will look for the project entry point
+## scripts.build
+- `-c` indicates the default configuration file (rollup.config.js) is used
+## devDependencies
+- 4 other packages are being relied upon
 
 
-# `rollup.config.js`
+# rollup.config.js
+
+- `input`: Entry point. Rollup will started with this file when inspecting the code
+- `output.dir`: The directory to output the bundeled code to
+- `output.format`: The format of the code to output. There are a variety of options such as `cjs`, & `esm`. We are using `cjs` (CommonJS)
+- `plugins`: An array of plugins to use.
+  - `babel`: A options object is being passed to `rollup-plugin-babel`
+    - `exclude: `node_modules/**` specifies that node_modules and all sub files and folders should not be transcompiled by Babel.
 
 
-
-import json from "rollup-plugin-json"
+```js
 import resolve from "rollup-plugin-node-resolve"
 import babel from 'rollup-plugin-babel'
 
@@ -28,7 +92,6 @@ export default {
     format: "cjs"
   },
   plugins: [
-    json(),
     resolve({
       // pass custom options to the resolve plugin
       customResolveOptions: {
@@ -39,8 +102,16 @@ export default {
       exclude: 'node_modules/**'
     })
   ],
-  external: [ 'lodash' ]
 }
+```
+
+# [.gitignore](https://git-scm.com/docs/gitignore)
+- Files we don't want to keep in GIT
+
+# [.npmignore](https://docs.npmjs.com/misc/developers#keeping-files-out-of-your-package)
+- Include files that should not be distributed in the package
+- In our case, that is the node_modules, source code in /src and the rollup config.
+- .gitignore & .npmignore are automatically ignored
 
 
 
