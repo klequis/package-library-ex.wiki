@@ -19,16 +19,17 @@ Create this directory structure except for the package.json file which will be g
 ```
 |- dist // build files that will be distributed
 |- src - source files that are compiled to dist
-|--| .babelrc - babel config for the library *
+|--| .babelrc - babel config for the library (*1)
 |--| main.js - math functions
 |- .gitignore - files git should ignore
 |- .npmignore - files that should not go into /dist
-|- package.json **
+|- package.json (*2)
 |- rollup.config.js
 ```
 
-* Putting .babelrc here instead of project root leave open having a different build process for things such as running tests.
-** Generate using method below
+> *1 Putting .babelrc here instead of project root leave open having a different build process for things such as running tests.
+
+> *2 Generate using method below
 
 # Create `package.json`
 ```js
