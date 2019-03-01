@@ -1,5 +1,5 @@
 # Prerequisites
-- **NodeJs** - I'm using v10.15.1
+- **NodeJs** - The example is using v10.15.1
 - **npm account** - free or paid
 - Basic knowledge of JavaScript & npm
 
@@ -8,13 +8,17 @@ Create this directory structure except for the package.json file which will be g
 ```
 |- dist // build files that will be distributed
 |- src - source files that are compiled to dist
-|--| .babelrc - babel config for the library
-|-- |main.js - math functions
+|--| .babelrc - babel config for the library (*1)
+|--| main.js - math functions
 |- .gitignore - files git should ignore
 |- .npmignore - files that should not go into /dist
-|- package.json
+|- package.json (*2)
 |- rollup.config.js
 ```
+
+> *1 Putting .babelrc here instead of project root leave open having a different build process for things such as running tests.
+
+> *2 Generate using method below
 
 # Create `package.json`
 ```js
@@ -62,11 +66,11 @@ You can find details of the properties used [here](https://docs.npmjs.com/files/
 
 # rollup.config.js
 
-- `input`: Entry point. Rollup will started with this file when inspecting the code
-- `output.dir`: The directory to output the bundeled code to
+- `input`: Entry point. Rollup will start with this file when inspecting the code
+- `output.dir`: The directory to output the bundled code to
 - `output.format`: The format of the code to output. There are a variety of options such as `cjs`, & `esm`. We are using `cjs` (CommonJS)
 - `plugins`: An array of plugins to use.
-  - `babel`: A options object is being passed to `rollup-plugin-babel`
+  - `babel`: An options object is being passed to `rollup-plugin-babel`
     - `exclude: `node_modules/**` specifies that node_modules and all sub files and folders should not be transcompiled by Babel.
 
 
@@ -95,11 +99,11 @@ export default {
 ```
 
 # [.gitignore](https://git-scm.com/docs/gitignore)
-- Files we don't want to keep in GIT
+- Files we don't want to keep in Git
 
 # [.npmignore](https://docs.npmjs.com/misc/developers#keeping-files-out-of-your-package)
-- Include files that should not be distributed in the package
-- In our case, that is the node_modules, source code in /src and the rollup config.
+- Specify files that should not be distributed in the package
+- In our case, that is /node_modules, source code in /src and the rollup config file.
 - .gitignore & .npmignore are automatically ignored
 
 
