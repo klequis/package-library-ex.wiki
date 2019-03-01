@@ -106,5 +106,126 @@ export default {
 - In our case, that is /node_modules, source code in /src and the rollup config file.
 - .gitignore & .npmignore are automatically ignored
 
+# Writing Tests
+Now let's add Mocha & Chai for writing tests
+```
+$ npm i -D mocha chai @types/mocha @babel/register
+```
+> I don't know how @types/mocha works in editors other than VS Code. It may not be helpful to you. However, in VS Code, you will get a warning when you use 'describe' and other methods from Mocha.
+
+An oddity is that even after adding @types/mocha VS Code will flag `describe` as not found. Adding an empty mocharc.js file solves that.
+```js
+// from project root
+touch .mocharc.js
+```
+
+Add a test script to package.json
+```json
+"test": "mocha ./test/*.js --require @babel/register"
+```
+
+In project root, add a test directory and a file for the first test
+```
+$ mkdir test
+$ cd test
+$ touch add.test.js
+```
+
+**add.test.js**
+```js
+"use strict"
+
+const expect = require('chai').expect
+const add = require('../dist/main').add
+
+
+describe('add()', () => {
+  it('add(1,3) should return 4', () => {
+    expect(add(1,3)).to.equal(4)
+  })
+  it('add(1.5,2.2) should return 3.7', () => {
+    expect(add(1,3)).to.equal(4)
+  })
+
+})
+```
+
+Run the test
+```
+$ npm run test
+```
+
+Adding a test for `subtract` is much the same as we did for add. The example repo includes this test.
+
+The output should be something like
+<img src="test-output.png", alt="test output">
+
+
+# Publishing
+
+You need to be logged into npm from the console to publish.
+```
+$ npm login
+```
+
+The command for the first and subsequent publishes differs sightly
+**First publish**
+```
+$ npm publish --access public
+```
+
+For subsequent publishes
+```
+$ npm publish
+```
+
+# Add test coverage reporting
+```
+// from project root
+$ npm i -D nyc
+```
+Oddly, nyc picks-up the .mocharc.js file and shows zero coverage for it. To exclude it, add this to package.json
+```json
+"nyc": {
+    "exclude": [
+      ".*"
+    ]
+  }
+```
+
+# Testing by Using
+Next, create a project that makes use of rollup-math-ex
+Create a new project named rollup-math-ex-test
+```
+$ mkdir rollup-math-ex-test
+$ cd rollup-math-ex-test
+$ npm init -y
+$ npm i -S @klequis/rollup-math-ex
+$ touch index.js
+```
+
+**index.js**
+```js
+const add = require('@klequis/rollup-math-ex').add
+const subtract = require('@klequis/rollup-math-ex').subtract
+
+console.log('add(1,3) =>', add(1,3))
+
+console.log('subtract(4,2) =>', subtract(4,2))
+```
+
+```
+$ node index.s
+```
+
+Output should be
+```
+add(1,3) => 4
+subtract(4,2) => 2
+```
+
+# Add documentation using JSDoc
+
+
 
 
