@@ -7,4 +7,6 @@ This is an example of creating a library and packageing it with [npm](https://ww
 1. Mocha
 1. Chai
 
-> Note: While the example is complete it doest not provide much detail & explanation. Instead, relevent topics are linked so you can dive in and understand what is going on.
+> Notes:
+> 1. While the example is complete it doest not provide much detail & explanation. Instead, relevent topics are linked so you can dive in and understand what is going on.
+> 1. @klequis is the name of my npm account. Wherever you see @klequis you should replace it with your npm account name.
